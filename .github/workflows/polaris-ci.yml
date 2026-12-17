@@ -1,0 +1,33 @@
+name: Polaris (pipeline)
+
+# Alternative to the SCM integration: scan from the pipeline with the Black Duck Security Scan Action.
+# Results go to GitHub Code Scanning (SARIF) and Critical/High issues become GitHub issues.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  security-events: write
+
+jobs:
+  polaris:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Polaris scan
+        uses: blackduck-inc/black-duck-security-scan@v2
+        env:
+          BRIDGE_POLARIS_EXTERNALISSUES_CREATE: 'true'
+          BRIDGE_POLARIS_EXTERNALISSUES_SEVERITIES: 'Critical,High'
+          BRIDGE_POLARIS_EXTERNALISSUES_MAXCOUNT: '5'
+        with:
+          polaris_server_url: ${{ vars.POLARIS_SERVERURL }}
+          polaris_access_token: ${{ secrets.POLARIS_ACCESSTOKEN }}
+          polaris_application_name: 'FCBR-GitHub-Demo'
+          polaris_project_name: 'web-storefront'
+          polaris_assessment_types: 'SAST,SCA'
+          polaris_reports_sarif_create: true
+          polaris_upload_sarif_report: true
+          github_token: ${{ secrets.GITHUB_TOKEN }}
