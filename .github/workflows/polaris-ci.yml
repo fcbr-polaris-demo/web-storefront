@@ -22,6 +22,7 @@ jobs:
           BRIDGE_POLARIS_EXTERNALISSUES_CREATE: 'true'
           BRIDGE_POLARIS_EXTERNALISSUES_SEVERITIES: 'Critical,High'
           BRIDGE_POLARIS_EXTERNALISSUES_MAXCOUNT: '5'
+          BRIDGE_GITHUB_USER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           polaris_server_url: ${{ vars.POLARIS_SERVERURL }}
           polaris_access_token: ${{ secrets.POLARIS_ACCESSTOKEN }}
