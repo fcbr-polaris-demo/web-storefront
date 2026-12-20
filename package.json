@@ -15,7 +15,7 @@
     "express-session": "1.15.6",
     "cookie-parser": "1.4.3",
     "body-parser": "1.18.3",
-    "lodash": "4.17.11",
+    "lodash": "4.18.1",
     "minimist": "1.2.0",
     "jsonwebtoken": "0.4.0",
     "node-serialize": "0.0.4",
